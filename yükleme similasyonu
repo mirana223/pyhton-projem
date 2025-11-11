@@ -1,0 +1,69 @@
+import time
+sistem_durumu = "starting"
+max_storage = 200
+max_defense = 100
+oyunlar = [
+    {
+        "name" : "raid shadow legends",
+        "boyut" : "5",
+    },
+    {
+        "name" : "mcaffe",
+        "boyut" : "20",
+    }
+]
+komut_listesi = [
+    "exit: döngüyü durdurur.",
+    "restart: sistemi yeniden başlatır.",
+    "help: kullanabileceğin komutları söyler.",
+    "add: yeni oyunlar ekler."
+
+
+
+
+
+]
+a = float(0.5)
+
+def reborning():
+        print(sistem_durumu)
+        time.sleep(a)
+        print("max storage:", max_storage)
+        time.sleep(a)
+        print("max defense:", max_defense)
+        time.sleep(a)
+        total_storage = int(input("total storage : "))
+        time.sleep(a)
+        percentage_storage = total_storage / max_storage * 100
+        print("depolama %", percentage_storage)
+        total_defense = int(input("total defense : "))
+        percent_defense = total_defense / max_defense * 100
+        time.sleep(a)
+        print("savunma %", percent_defense)
+        if total_storage == max_storage:
+            print("öneri: depolama alanınız boş gibi gözüküyor. oyun yüklemek istermisiniz.")
+        else:
+            if total_storage == 0:
+                print("öneri: depolama alanında yer yok.")
+            else:
+                print(percentage_storage)
+
+        if total_defense > max_defense:
+            print("öneri: you should buy a antivirus program.")
+if sistem_durumu == "starting":
+    reborning()
+
+while True:
+
+    time.sleep(a)
+    komut = input("komut: ")
+    if komut == "exit":
+        break
+    if komut == "restart":
+        reborning()
+    if komut == "help":
+        for i in range(len(komut_listesi)):
+            time.sleep(a)
+            print(komut_listesi[i])
+
+
